@@ -11,7 +11,7 @@ const createOtpEmail = ({ name, otp, resend = false }) => {
 
   const greeting = resend
     ? `Mã xác thực mới của bạn là:`
-    : `Cảm ơn ${name} đã đăng ký tài khoản tại The Digital Shop.`;
+    : `Cảm ơn ${name} đã đăng ký tài khoản tại The Shop.`;
 
   return `
 <!DOCTYPE html>
@@ -70,7 +70,7 @@ const createOtpEmail = ({ name, otp, resend = false }) => {
                 font-weight:bold;
                 line-height:1.4;
               ">
-                The Digital Shop
+                The Shop
               </div>
 
               <div style="
@@ -233,7 +233,7 @@ const createOtpEmail = ({ name, otp, resend = false }) => {
                 color:#777777;
                 line-height:1.6;
               ">
-                © ${new Date().getFullYear()} The Digital Shop
+                © ${new Date().getFullYear()} The Shop
               </div>
 
               <div style="
@@ -436,7 +436,7 @@ const registerUser = asyncHandler(async (req, res) => {
 //       to: cleanEmail,
 
 //       subject:
-//         'Mã xác thực tài khoản - The Digital Shop',
+//         'Mã xác thực tài khoản - The Shop',
 
 //       html: createOtpEmail({
 //         name: user.name,
@@ -559,7 +559,7 @@ const resendOTP = asyncHandler(async (req, res) => {
       to: cleanEmail,
 
       subject:
-        'Mã xác thực mới - The Digital Shop',
+        'Mã xác thực mới - The Shop',
 
       html: createOtpEmail({
         name: user.name,

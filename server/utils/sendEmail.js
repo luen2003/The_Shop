@@ -6,7 +6,7 @@ const sendEmail = async ({ to, subject, html }) => {
   const senderEmail =
     process.env.BREVO_SENDER_EMAIL || 'luen2k3@gmail.com';
   const senderName =
-    process.env.BREVO_SENDER_NAME || 'The Digital Shop';
+    process.env.BREVO_SENDER_NAME || 'The Shop';
 
   if (!apiKey) {
     throw new Error(

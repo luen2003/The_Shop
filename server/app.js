@@ -69,7 +69,7 @@ app.post("/api/forgot-password", asyncHandler(async (req, res) => {
   try {
     await sendEmail({
       to: cleanEmail,
-      subject: "Khôi phục mật khẩu - The Digital Shop",
+      subject: "Khôi phục mật khẩu - The Shop",
       html: `
 <!DOCTYPE html>
 <html lang="vi">
@@ -89,7 +89,7 @@ app.post("/api/forgot-password", asyncHandler(async (req, res) => {
           <tr>
             <td align="center" style="background-color:#0d6efd; padding:28px 20px;">
               <div style="color:#ffffff; font-size:25px; font-weight:bold; line-height:1.4;">
-                The Digital Shop
+                The Shop
               </div>
               <div style="color:#ffffff; font-size:17px; margin-top:7px; line-height:1.5;">
                 Khôi phục mật khẩu
@@ -105,7 +105,7 @@ app.post("/api/forgot-password", asyncHandler(async (req, res) => {
               </div>
               
               <div style="font-size:16px; line-height:1.7; color:#444444; margin-bottom:25px;">
-                Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn tại <strong style="color:#0d6efd;">The Digital Shop</strong>. Vui lòng nhấn vào nút bên dưới để thiết lập mật khẩu mới (Liên kết này chỉ có hiệu lực trong vòng <strong>10 phút</strong>).
+                Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn tại <strong style="color:#0d6efd;">The Shop</strong>. Vui lòng nhấn vào nút bên dưới để thiết lập mật khẩu mới (Liên kết này chỉ có hiệu lực trong vòng <strong>10 phút</strong>).
               </div>
 
               <!-- BUTTON -->
@@ -138,7 +138,7 @@ app.post("/api/forgot-password", asyncHandler(async (req, res) => {
           <tr>
             <td align="center" style="background-color:#f8f9fa; padding:20px; border-top:1px solid #eeeeee;">
               <div style="font-size:15px; color:#777777; line-height:1.6;">
-                © ${new Date().getFullYear()} The Digital Shop
+                © ${new Date().getFullYear()} The Shop
               </div>
               <div style="font-size:14px; color:#999999; margin-top:5px;">
                 Email tự động, vui lòng không trả lời email này.

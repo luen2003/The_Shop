@@ -22,36 +22,26 @@ import {
 } from '../actions/userActions'
 
 const HomeScreen = () => {
-  const { keyword } = useParams() 
+  const { keyword } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [role, setRole] = useState('buyer')
   const [paypalClientId, setPaypalClientId] = useState('')
 
-  /* =========================
-     DANH SÁCH CATEGORY (MẪU)
-  ========================= */
   const categoryList = ['Máy tính', 'Điện thoại', 'Máy ảnh', 'Phụ kiện', 'Thiết bị khác']
 
-  /* =========================
-     FILTER & PAGINATION STATE
-  ========================= */
   const searchParams = new URLSearchParams(location.search)
-  const pageNumber = searchParams.get('pageNumber') || 1 
-  
+  const pageNumber = searchParams.get('pageNumber') || 1
+
   const [minPrice, setMinPrice] = useState(searchParams.get('minPrice') || '')
   const [maxPrice, setMaxPrice] = useState(searchParams.get('maxPrice') || '')
   const [sort, setSort] = useState(searchParams.get('sort') || '')
-  
-  // State quản lý mảng các danh mục được tick
+
   const [selectedCategories, setSelectedCategories] = useState(
     searchParams.get('category') ? searchParams.get('category').split(',') : []
   )
 
-  /* =========================
-     GOOGLE REGISTER MODAL
-  ========================= */
   const [showModal, setShowModal] = useState(false)
   const [googleUser, setGoogleUser] = useState(null)
   const [passwordModal, setPasswordModal] = useState('')
@@ -62,19 +52,11 @@ const HomeScreen = () => {
   const userLogin = useSelector((state) => state.userLogin)
   const { userInfo } = userLogin
 
-  /* =========================
-     FETCH PRODUCTS
-  ========================= */
   useEffect(() => {
-    // Lấy chuỗi category từ URL để fetch
     const categoryQuery = searchParams.get('category') || ''
     dispatch(listProducts(keyword, pageNumber, '', minPrice, maxPrice, sort, categoryQuery))
-    // eslint-disable-next-line
   }, [dispatch, keyword, pageNumber, location.search])
 
-  /* =========================
-     XỬ LÝ TICK CHỌN DANH MỤC
-  ========================= */
   const handleCategoryChange = (e) => {
     const value = e.target.value
     const isChecked = e.target.checked
@@ -86,9 +68,6 @@ const HomeScreen = () => {
     }
   }
 
-  /* =========================
-     FILTER SUBMIT
-  ========================= */
   const submitHandler = (e) => {
     e.preventDefault()
 
@@ -99,8 +78,7 @@ const HomeScreen = () => {
     if (selectedCategories.length > 0) {
       params.set('category', selectedCategories.join(','))
     }
-    
-    // Khi áp dụng filter mới, luôn reset về trang 1
+
     params.set('pageNumber', 1)
 
     navigate(`${keyword ? `/search/${keyword}` : '/'}?${params.toString()}`)
@@ -116,7 +94,7 @@ const HomeScreen = () => {
         const existsRes = await dispatch(checkEmailExists(email))
 
         if (existsRes?.exists) {
-          dispatch(googleLoginDirect(email)) 
+          dispatch(googleLoginDirect(email))
         } else {
           setGoogleUser({ name, email })
           setShowModal(true)
@@ -130,18 +108,18 @@ const HomeScreen = () => {
 
   const handleRegisterFromGoogle = async () => {
     if (!passwordModal || !googleUser) return
-    
+
     await dispatch(
       register(
-        googleUser.name, 
-        googleUser.email, 
-        passwordModal, 
-        role, 
+        googleUser.name,
+        googleUser.email,
+        passwordModal,
+        role,
         paypalClientId,
-        true // <--- Thêm cờ true để xác nhận đăng ký Google One Tap không cần gửi mail OTP
+        true
       )
     )
-    
+
     dispatch(login(googleUser.email, passwordModal))
     setShowModal(false)
     setPasswordModal('')
@@ -165,9 +143,15 @@ const HomeScreen = () => {
 
       <Container className="mt-4">
         <Row>
-          {/* CỘT TRÁI: SIDEBAR LỌC SẢN PHẨM */}
           <Col md={3}>
-            <Card className="p-3 mb-4 border-0 shadow-sm">
+            <Card
+              className="p-3 mb-4"
+              style={{
+                border: '1px solid #e5e7eb',
+                boxShadow: '0 0 12px rgba(0, 0, 0, 0.1)',
+                borderRadius: '8px',
+              }}
+            >
               <Form onSubmit={submitHandler}>
                 <h5 className="mb-3">Danh mục sản phẩm</h5>
                 <Form.Group className="mb-4">
@@ -227,7 +211,6 @@ const HomeScreen = () => {
             </Card>
           </Col>
 
-          {/* CỘT PHẢI: DANH SÁCH SẢN PHẨM */}
           <Col md={9}>
             <h2 className="mb-4">Sản phẩm mới nhất</h2>
             {loading ? (
@@ -252,7 +235,9 @@ const HomeScreen = () => {
           <Modal.Title>Create account</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p>Please enter a password to create your account <strong>{googleUser?.email}</strong>.</p>
+          <p>
+            Please enter a password to create your account <strong>{googleUser?.email}</strong>.
+          </p>
           <Form.Control
             type="password"
             placeholder="Enter password"
@@ -274,8 +259,12 @@ const HomeScreen = () => {
           />
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => setShowModal(false)}>Cancel</Button>
-          <Button variant="primary" onClick={handleRegisterFromGoogle}>Register & Login</Button>
+          <Button variant="secondary" onClick={() => setShowModal(false)}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={handleRegisterFromGoogle}>
+            Register & Login
+          </Button>
         </Modal.Footer>
       </Modal>
     </>
